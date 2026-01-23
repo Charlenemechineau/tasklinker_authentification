@@ -1,0 +1,28 @@
+{% extends 'base-auth.html.twig' %}
+
+{% block title %}Bienvenue sur TaskLinker{% endblock %}
+
+{% block body %}
+<div id="main-content-auth">
+
+    <h1>Bienvenue sur TaskLinker</h1>
+    <p class="subtitle">Commencez dès maintenant - gratuitement</p>
+
+    <p class="small-text">Vous avez déjà un compte ?</p>
+
+    <a href="#" class="button login-button" aria-disabled="true" style="opacity:0.6; pointer-events:none;">
+    Se connecter (à venir)
+    </a>
+
+    <div class="separator">
+        <hr>
+        <span>ou</span>
+        <hr>
+    </div>
+
+    <a href="{{ path('app_register') }}" class="button register-button">
+        S’inscrire
+    </a>
+
+</div>
+{% endblock %}

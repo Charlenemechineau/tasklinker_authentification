@@ -487,6 +487,138 @@ form .select2-container--default .select2-selection--multiple .select2-selection
     font-size: 16px;
 }
 
+
+
+/** ajout du styles pour les page d'inscription et connexion**/
+/* ===== Pages inscription / connexion ===== */
+header.auth-header {
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+body.auth-page {
+    background: url("/img/image-fond.jpg") center center no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+div#main-content-auth {
+    background: #4D8077;
+    width: 710px;
+    max-width: 100%;
+    margin: auto;
+    border-radius: 30px;
+    padding-top: 75px;
+    padding-bottom: 75px;
+}
+
+div#main-content-auth form {
+    margin: auto;
+    width: 350px;
+}
+
+#main-content-auth h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+#main-content-logout form {
+    width: 350px;
+    margin: auto;
+}
+
+#main-content-auth label {
+    color: #ffffff;
+}
+
+#main-content-auth .button-submit {
+    background: #1C5B50;
+    color: #ffffff;
+}
+#main-content-auth .button-submit:hover {
+    background: #E5F6DC;
+}
+.link-auth
+{
+    color: #ffffff;
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    text-decoration: none;
+}
+/* ======Mise en place style page welcome =======*/
+#main-content-auth {
+    background: #4D8077;
+    width: 710px;
+    max-width: 90%;
+    margin: auto;
+    border-radius: 30px;
+    padding: 75px 0;
+    text-align: center;
+}
+
+#main-content-auth h1 {
+    color: #ffffff;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+#main-content-auth .subtitle {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+#main-content-auth .small-text {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 35px auto;
+    color: #ffffff;
+}
+
+.separator hr {
+    width: 100px;
+    height: 1px;
+    background: #ffffff;
+    border: none;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 225px;
+    height: 70px;
+    margin: 15px auto;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-button {
+    background: #1C5B50;
+    color: #ffffff;
+}
+
+.register-button {
+    background: #B1D89D;
+    color: #1C5B50;
+}
+
+
+/* ===== Responsive ===== */
 @media (max-width: 992px) {
     nav {
         width: 150px;
