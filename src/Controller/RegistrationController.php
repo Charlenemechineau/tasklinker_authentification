@@ -35,7 +35,7 @@ class RegistrationController extends AbstractController
             $hashedPassword = $passwordHasher->hashPassword($employe, $plainPassword);
             $employe->setPassword($hashedPassword);
 
-            // Permet de stocker les valeurs par défaut car non présentes dans le formulaire
+            // Permet de stocker en base de données les valeurs par défaut car non présentes dans le formulaire //
             $employe->setDateArrivee(new \DateTimeImmutable());
             $employe->setStatut('CDI');
             $employe->setRoles(['ROLE_USER']);

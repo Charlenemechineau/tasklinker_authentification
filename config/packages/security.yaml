@@ -1,17 +1,41 @@
+#fichier utilise pour configurer la sécurité de l'application Symfony//
+# Définit comment les utilisateurs sont authentifiés et quelles ressources ils peuvent accéder//
+
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    # Définit la source des utilisateurs pour l'authentification
     providers:
-        users_in_memory: { memory: null }
+        app_user_provider:      
+            entity:
+                class: App\Entity\Employe   # Entité représentant les utilisateurs
+                property: email             # Champ utilisé pour l'identification (email)
     firewalls:
         dev:
+            # Désactive la sécurité pour les outils de debug et les assets
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
+            # Firewall principal de l'application
             lazy: true
-            provider: users_in_memory
+            # On indique à Symfony que les utilisateurs viennent de la base de données
+            provider: app_user_provider
+
+            custom_authenticator: App\Security\LoginFormAuthenticator #permet d'utiliser le système d'authentification personnalisé par LoginFormAuthenticator
+            entry_point: App\Security\LoginFormAuthenticator # me permet de rediriger vers la page de login si l'utilisateur n'est pas authentifié
+
+            # Activation de la déconnexion
+            logout:                       
+                path: app_logout        # Route pour se déconnecter
+                target: app_welcome     # Route de redirection après déconnexion vers la page de bienvenue
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /
+                always_remember_me: true
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -24,6 +48,8 @@ security:
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
+
+        
 
 when@test:
     security:

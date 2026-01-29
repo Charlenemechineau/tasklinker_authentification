@@ -1,7 +1,7 @@
 {% extends 'base-auth.html.twig' %}
 
-
-{% block body %}
+{% block title %}S’inscrire{% endblock %}
+{% block body %} 
     <div id="main-content-auth">
         <h1>S’inscrire</h1>
 
@@ -12,7 +12,7 @@
             {{ form_row(registrationForm.plainPassword) }}
 
             <button type="submit" class="button button-submit">Continuer</button>
-            <a href="#" class="link-auth">Vous avez déjà un compte ?</a>
+            <a href="{{ path('app_login') }}" class="link-auth">Vous avez déjà un compte ?</a>
 
         {{ form_end(registrationForm) }}
     </div>

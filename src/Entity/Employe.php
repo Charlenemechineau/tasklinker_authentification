@@ -48,7 +48,7 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
     private array $roles = [];
 
     #[ORM\Column(length: 255)]
-    private ?string $password = null;
+    private ?string $password = null;// va me permettre de stocker le mot de passe haché de l'utilisater en base de données//
 
     #[ORM\ManyToMany(targetEntity: Projet::class, mappedBy: 'employes')]
     private Collection $projets;

@@ -617,6 +617,13 @@ div#main-content-auth form {
     color: #1C5B50;
 }
 
+div#current-user {
+    height: 55px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
 
 /* ===== Responsive ===== */
 @media (max-width: 992px) {
