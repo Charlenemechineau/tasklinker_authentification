@@ -10,6 +10,7 @@ use App\Repository\EmployeRepository;
 use App\Form\EmployeType;
 use Doctrine\ORM\EntityManagerInterface;
 
+
 class EmployeController extends AbstractController
 {
     public function __construct(
@@ -60,25 +61,40 @@ class EmployeController extends AbstractController
     }
 
     #[Route('/employes/{id}/editer', name: 'app_employe_edit')]
-    public function editerEmploye($id, Request $request): Response
-    {
-        $employe = $this->employeRepository->find($id);
+public function editerEmploye($id, Request $request): Response
+{
+    $employe = $this->employeRepository->find($id);
 
-        if(!$employe) {
-            return $this->redirectToRoute('app_employes');
-        }
-
-        $form = $this->createForm(EmployeType::class, $employe);
-        $form->handleRequest($request);
-
-        if($form->isSubmitted() && $form->isValid()) {
-            $this->entityManager->flush();
-            return $this->redirectToRoute('app_employes');
-        }
-
-        return $this->render('employe/employe.html.twig', [
-            'employe' => $employe,
-            'form' => $form->createView(),
-        ]);
+    if (!$employe) {
+        return $this->redirectToRoute('app_employes');
     }
+
+    //  permet de passer "current_role" pour pré-sélectionner le bon choix dans le menu déroulant
+    $form = $this->createForm(EmployeType::class, $employe, [
+        'current_role' => $employe->isChefDeProjet() ? 'ROLE_ADMIN' : 'ROLE_USER',
+    ]);
+
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+
+        //  permet de récupérer le choix du menu déroulant
+        $selectedRole = $form->get('role')->getData();
+
+        // permet de convertir ce choix en tableau JSON dans la colonne roles
+        if ($selectedRole === 'ROLE_ADMIN') {
+            $employe->setRoles(['ROLE_ADMIN']);
+        } else {
+            $employe->setRoles([]); // Collaborateur
+        }
+
+        $this->entityManager->flush();
+        return $this->redirectToRoute('app_employes');
+    }
+
+    return $this->render('employe/employe.html.twig', [
+        'employe' => $employe,
+        'form' => $form->createView(),
+    ]);
+}
 }

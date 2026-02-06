@@ -24,12 +24,14 @@
                         <a href="{{ path('app_projets') }}">
                             <i class="fa-solid fa-list-check"></i> Projets
                         </a>
+                    {% if is_granted('ROLE_ADMIN') %}    
                     </li>
                     <li class="{% if app.request.get('_route') starts with 'app_employe' %}active{% endif %}">
                         <a href="{{ path('app_employes') }}">
                             <i class="fa-regular fa-user"></i> Équipe
                         </a>
                     </li>
+                    {% endif %}
                 </ul>
             </nav>
             <main>
@@ -37,7 +39,7 @@
                     <div id="current-user">
                         {% if app.user %}
                             <div class="user-list">
-                                <a href="{{ path('app_logout') }}" class="avatar" title="Se déconnecter">
+                                <a href="{{ path('app_logout') }}" class="avatar2" title="Se déconnecter">
                                     {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
                                 </a>
                             </div>

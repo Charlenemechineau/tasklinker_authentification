@@ -11,6 +11,9 @@ use App\Repository\StatutRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Entity\Projet;
 use App\Form\ProjetType;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+
 
 class ProjetController extends AbstractController
 {
@@ -23,18 +26,20 @@ class ProjetController extends AbstractController
 
     }
 
+    
     #[Route('/', name: 'app_projets')]
     public function projets(): Response
     {
-        $projets = $this->projetRepository->findBy([
-            'archive' => false,
-        ]);
+        //permet de récupérer les projets auxquels l'utilisateur a accès (soit admin soit employé affecté au projet)//
+        $projets = $this->projetRepository->findProjetsPourUtilisateur($this->getUser());
+
+    
 
         return $this->render('projet/liste.html.twig', [
             'projets' => $projets,
         ]);
     }
-
+    #[IsGranted('ROLE_ADMIN')] //permet de dire que seulement les admins peuvent ajouter un projet//
     #[Route('/projets/ajouter', name: 'app_projet_add')]
     public function ajouterProjet(Request $request): Response
     {  
@@ -55,7 +60,7 @@ class ProjetController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-
+    
     #[Route('/projets/{id}', name: 'app_projet')]
     public function projet(int $id): Response
     {  
@@ -65,13 +70,15 @@ class ProjetController extends AbstractController
         if(!$projet || $projet->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
+        //ajout de la vérification d'accès au projet (soit admin soit employé affecté au projet)//
+        $this->denyAccessUnlessGranted('acces_projet', $projet); 
 
         return $this->render('projet/projet.html.twig', [
             'projet' => $projet,
             'statuts' => $statuts,
         ]);
     }
-
+    #[IsGranted('ROLE_ADMIN')]  //permet de dire que seulement les admins peuvent archiver un projet//
     #[Route('/projets/{id}/archiver', name: 'app_projet_archive')]
     public function archiverProjet(int $id): Response
     {  
@@ -87,7 +94,7 @@ class ProjetController extends AbstractController
         return $this->redirectToRoute('app_projets');
     }
 
-
+    #[IsGranted('ROLE_ADMIN')]   // permet de dire que seulement les admins (chef de projet) peuvent éditer un projet//
     #[Route('/projets/{id}/editer', name: 'app_projet_edit')]
     public function editerProjet(int $id, Request $request): Response
     {  
@@ -106,10 +113,11 @@ class ProjetController extends AbstractController
             return $this->redirectToRoute('app_projet', ['id' => $projet->getId()]);
         }
 
-
         return $this->render('projet/editer.html.twig', [
             'projet' => $projet,
             'form' => $form->createView(),
         ]);
     }
+
+    
 }

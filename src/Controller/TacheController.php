@@ -34,6 +34,8 @@ class TacheController extends AbstractController
             return $this->redirectToRoute('app_projets');
         }
 
+        $this->verifierAccesProjet($projet);
+
         $tache = new Tache();
 
         $form = $this->createForm(TacheType::class, $tache, ['projet' => $projet]);
@@ -59,6 +61,7 @@ class TacheController extends AbstractController
         if(!$tache || $tache->getProjet()->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
+        $this->verifierAccesProjet($tache->getProjet());
 
         $this->entityManager->remove($tache);
         $this->entityManager->flush();
@@ -75,6 +78,8 @@ class TacheController extends AbstractController
         if(!$tache || $tache->getProjet()->isArchive()) {
             return $this->redirectToRoute('app_projets');
         }
+        //permet de vérifier que l'utilisateur a accès au projet (soit admin soit employé affecté au projet)//
+        $this->denyAccessUnlessGranted('acces_projet', $tache->getProjet());
 
         $form = $this->createForm(TacheType::class, $tache, ['projet' => $tache->getProjet()]);
         $form->handleRequest($request);
@@ -89,4 +94,22 @@ class TacheController extends AbstractController
             'tache' => $tache,
         ]);
     }
+
+    private function verifierAccesProjet(\App\Entity\Projet $projet): void
+    {   
+        // permet de vérifier que l'utilisateur a accès au projet (soit admin soit employé affecté au projet)//
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return;
+        }
+
+        $user = $this->getUser();
+
+        if (!$user) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$projet->getEmployes()->contains($user)) {
+            throw $this->createAccessDeniedException("Vous n'avez pas accès à ce projet.");
+        }
+}
 }

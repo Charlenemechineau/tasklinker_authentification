@@ -45,7 +45,7 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
     private ?\DateTimeInterface $dateArrivee = null;
     
     #[ORM\Column(type: Types::JSON)]
-    private array $roles = [];
+    private array $roles = [];  // va me permettre de stocker les rôles de l'utilisateur en base de données sous forme de tableau JSON//
 
     #[ORM\Column(length: 255)]
     private ?string $password = null;// va me permettre de stocker le mot de passe haché de l'utilisater en base de données//
@@ -187,5 +187,14 @@ class Employe implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         // rien pour l’instant
+    }
+    public function isChefDeProjet(): bool
+    {
+        return in_array('ROLE_ADMIN', $this->getRoles(), true);
+    }
+
+    public function getRoleLabel(): string
+    {
+        return $this->isChefDeProjet() ? 'Chef de projet' : 'Collaborateur';
     }
 }

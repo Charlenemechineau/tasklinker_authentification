@@ -13,7 +13,9 @@
         <tr>
             <th>Prénom, Nom</th>
             <th>Statut</th>
+            <th>Rôle</th>
             <th>Actions</th>
+
         </tr>
     </thead>
     <tbody>
@@ -31,6 +33,7 @@
                     </div>
                 </td>
                 <td>{{ employe.statut }}</td>
+                <td>{{ employe.getRoleLabel() }}</td>
                 <td>
                     <a class="button button-edit-team" href="{{ path('app_employe_edit', {id: employe.id}) }}">
                         Éditer
