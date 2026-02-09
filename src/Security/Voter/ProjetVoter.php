@@ -16,13 +16,13 @@ class ProjetVoter extends Voter
         return $attribute === 'acces_projet' && $subject instanceof Projet;
     }
 
-        //permet de définir les permissions d'accès aux projets en fonction du rôle de l'utilisateur (admin ou collaborateur affecté au projet)//
+    //permet de définir les permissions d'accès aux projets en fonction du rôle de l'utilisateur (admin ou collaborateur affecté au projet)//
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
     {
         $user = $token->getUser();// permet de récupérer l'utilisateur connecté//
 
          // Si l'utilisateur n'est pas connecté, on refuse l'accès
-         if (!$user) {
+        if (!$user) {
             return false;
         }
 
